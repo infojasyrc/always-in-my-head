@@ -48,6 +48,12 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
                 margin-bottom: 0.5em;
                 color: rgb(var(--gray));
             }
+            .description {
+                margin: 0 0 1em 0;
+                color: rgb(var(--gray));
+                font-style: italic;
+                line-height: 1.4;
+            }
             .last-updated-on {
                 font-style: italic;
             }
@@ -76,6 +82,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
                             }
                         </div>
                         <h1>{title}</h1>
+                        {description && <p class="description">{description}</p>}
                         <hr />
                     </div>
                     <slot />

@@ -1,6 +1,6 @@
 ---
 title: 'Cuenta conmigo'
-description: 'La historia de un pensamiento y el deseo de poder acompanarte'
+description: 'La historia de un pensamiento y el deseo de poder acompañarte'
 pubDate: 'May 22 2025'
 author: 'Jose Sal y Rosas'
 ---

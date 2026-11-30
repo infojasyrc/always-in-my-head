@@ -60,6 +60,12 @@ const posts = (await getCollection('blog')).sort(
 				color: rgb(var(--gray));
 				text-align: left;
 			}
+			.description {
+				margin: 0.25rem 0;
+				color: rgb(var(--gray-dark));
+				line-height: 1.4;
+				text-align: left;
+			}
 			ul li a:hover h4,
 			ul li a:hover .date {
 				color: rgb(var(--accent));
@@ -96,6 +102,9 @@ const posts = (await getCollection('blog')).sort(
 							<li>
 								<a href={`/blog/${post.id}/`}>
 									<h4 class="title">{post.data.title}</h4>
+									{post.data.description && (
+										<p class="description">{post.data.description}</p>
+									)}
 									<p class="date">
 										<FormattedDate date={post.data.pubDate} />
 									</p>

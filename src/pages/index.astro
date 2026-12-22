@@ -21,6 +21,17 @@ const latest = (await getCollection('blog'))
 				display: flex;
 				flex-direction: column;
 				background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);
+				--sky-top: #0f1a1e;
+				--sky-mid: #1b3037;
+				--sky-low: #5a3d3f;
+				--sun: #f59a85;
+				--glow: #f07158;
+				--sea-far: #2b5a63;
+				--sea-mid: #1b434b;
+				--sea-near: #12313a;
+				--shine: #f59a85;
+			}
+			:global([data-theme='light']) .hero {
 				--sky-top: #ffffff;
 				--sky-mid: #fdeee5;
 				--sky-low: #f9cdb8;
@@ -30,19 +41,6 @@ const latest = (await getCollection('blog'))
 				--sea-mid: #3b7d89;
 				--sea-near: #1f5e6b;
 				--shine: #fce6da;
-			}
-			@media (prefers-color-scheme: dark) {
-				.hero {
-					--sky-top: #0f1a1e;
-					--sky-mid: #1b3037;
-					--sky-low: #5a3d3f;
-					--sun: #f59a85;
-					--glow: #f07158;
-					--sea-far: #2b5a63;
-					--sea-mid: #1b434b;
-					--sea-near: #12313a;
-					--shine: #f59a85;
-				}
 			}
 			.hero-text {
 				width: 100%;

@@ -1,5 +1,6 @@
 ---
 import HeaderLink from './HeaderLink.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { SITE_TITLE } from '../consts';
 ---
 
@@ -7,6 +8,7 @@ import { SITE_TITLE } from '../consts';
     <nav>
         <div class="nav-bar">
             <h2><a href="/">{SITE_TITLE}</a></h2>
+            <span class="theme-slot"><ThemeToggle /></span>
             <button
                 type="button"
                 class="menu-toggle"
@@ -142,12 +144,15 @@ import { SITE_TITLE } from '../consts';
     .internal-links a.active {
         border-bottom: 2px solid var(--accent);
     }
+    .theme-slot {
+        display: flex;
+        margin-left: auto;
+    }
     .menu-toggle {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        margin-left: auto;
         min-width: 44px;
         min-height: 44px;
         padding: 0;
@@ -205,9 +210,22 @@ import { SITE_TITLE } from '../consts';
         }
     }
     @media (min-width: 481px) {
+        /* En escritorio: logo | links | interruptor | X */
         .nav-bar {
-            width: auto;
-            flex: 1;
+            display: contents;
+        }
+        h2 {
+            margin-right: auto;
+        }
+        .internal-links {
+            order: 1;
+        }
+        .theme-slot {
+            order: 2;
+            margin-left: 0.5rem;
+        }
+        .social-links {
+            order: 3;
         }
         .menu-toggle {
             display: none;

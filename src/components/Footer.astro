@@ -26,14 +26,13 @@ const today = new Date();
 <style>
 	footer {
 		padding: 2.5rem var(--gutter) 3rem;
-		background: #1f5e6b;
+		background: #0a1316;
+		border-top: 1px solid var(--line);
 		color: #d9ecef;
 	}
-	@media (prefers-color-scheme: dark) {
-		footer {
-			background: #0a1316;
-			border-top: 1px solid var(--line);
-		}
+	:global([data-theme='light']) footer {
+		background: #1f5e6b;
+		border-top: 0;
 	}
 	.inner {
 		display: flex;

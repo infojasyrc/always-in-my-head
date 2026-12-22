@@ -1,6 +1,7 @@
 /*
   Always in my Head: tema "Amanecer junto al mar".
-  Tokens de color en :root; el modo oscuro sigue prefers-color-scheme.
+  Tokens de color en :root. El modo oscuro es el de por defecto;
+  el claro se activa con data-theme="light" en <html> (ver ThemeToggle).
  */
 
 @import "@fontsource-variable/fraunces/opsz.css";
@@ -12,6 +13,31 @@
 @import "@fontsource/inter/600.css";
 
 :root {
+	/* Modo oscuro: es el tema por defecto */
+	color-scheme: dark;
+	--bg: #0f1a1e;
+	--surface: #17272d;
+	--surface-soft: #132126;
+	--ink: #eef2f3;
+	--muted: #9aaab0;
+	--primary: #7fc4cf;
+	--primary-ink: #0f1a1e;
+	--accent: #f59a85;
+	--accent-ink: #f59a85;
+	--line: #24363c;
+	--header-bg: rgba(15, 26, 30, 0.82);
+	--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+
+	--font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+	--font-prose: 'Lora', Georgia, 'Times New Roman', serif;
+	--font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	--content: 1080px;
+	--reading: 38rem;
+	--gutter: max(16px, 5vw);
+}
+
+:root[data-theme='light'] {
 	color-scheme: light;
 	--bg: #ffffff;
 	--surface: #fce6da;
@@ -25,32 +51,6 @@
 	--line: #e6e1dc;
 	--header-bg: rgba(255, 255, 255, 0.82);
 	--shadow: 0 1px 2px rgba(28, 36, 48, 0.06), 0 8px 24px rgba(31, 94, 107, 0.1);
-
-	--font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-	--font-prose: 'Lora', Georgia, 'Times New Roman', serif;
-	--font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-	--content: 1080px;
-	--reading: 38rem;
-	--gutter: max(16px, 5vw);
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		color-scheme: dark;
-		--bg: #0f1a1e;
-		--surface: #17272d;
-		--surface-soft: #132126;
-		--ink: #eef2f3;
-		--muted: #9aaab0;
-		--primary: #7fc4cf;
-		--primary-ink: #0f1a1e;
-		--accent: #f59a85;
-		--accent-ink: #f59a85;
-		--line: #24363c;
-		--header-bg: rgba(15, 26, 30, 0.82);
-		--shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
-	}
 }
 
 *,
@@ -77,6 +77,9 @@ body {
 	overflow-wrap: break-word;
 	overflow-x: clip;
 	-webkit-font-smoothing: antialiased;
+	transition:
+		background-color 0.3s ease,
+		color 0.3s ease;
 }
 
 main {

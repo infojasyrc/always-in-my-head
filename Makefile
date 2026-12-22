@@ -55,7 +55,7 @@ build: ## build astro app
 	docker run -it --rm --workdir /app \
 		--platform $(PLATFORM) \
 		$(DEV_VOLUME) \
-		$(COMPOSE_PROJECT_NAME) /bin/ash "npm run build"
+		$(COMPOSE_PROJECT_NAME) /bin/ash -c "npm run build"
 
 help:  ## show all make commands
 ifeq ($(OS),Windows_NT)

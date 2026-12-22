@@ -2,25 +2,174 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PostCard from '../components/PostCard.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+
+const latest = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
 <!doctype html>
-<html lang="en">
-    <head>
-        <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-    </head>
-    <body>
-        <Header />
-        <main>
-            <h2>🧑‍💻 Hola</h2>
-            <p>
-                Pase, siéntese cómodo y disfrute.
-            </p>
-            <p>
-                by <a href="#">Jose Sal y Rosas</a>.
-            </p>
-        </main>
-        <Footer />
-    </body>
+<html lang="es">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.hero {
+				position: relative;
+				display: flex;
+				flex-direction: column;
+				background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);
+				--sky-top: #0f1a1e;
+				--sky-mid: #1b3037;
+				--sky-low: #5a3d3f;
+				--sun: #f59a85;
+				--glow: #f07158;
+				--sea-far: #2b5a63;
+				--sea-mid: #1b434b;
+				--sea-near: #12313a;
+				--shine: #f59a85;
+			}
+			:global([data-theme='light']) .hero {
+				--sky-top: #ffffff;
+				--sky-mid: #fdeee5;
+				--sky-low: #f9cdb8;
+				--sun: #f07158;
+				--glow: #f59a85;
+				--sea-far: #6fa6ae;
+				--sea-mid: #3b7d89;
+				--sea-near: #1f5e6b;
+				--shine: #fce6da;
+			}
+			.hero-text {
+				width: 100%;
+				max-width: var(--content);
+				margin: 0 auto;
+				padding: clamp(3rem, 9vw, 6.5rem) var(--gutter) 0;
+				text-align: center;
+			}
+			.hero h1 {
+				margin: 0 auto 1rem;
+				max-width: 12ch;
+				font-size: clamp(2.75rem, 7vw + 1rem, 5rem);
+				font-style: italic;
+				color: var(--primary);
+			}
+			.lead {
+				margin: 0 auto 0.5rem;
+				max-width: 32ch;
+				font-family: var(--font-prose);
+				font-size: clamp(1.15rem, 1vw + 1rem, 1.4rem);
+				color: var(--ink);
+			}
+			.byline {
+				margin: 0 0 1.75rem;
+				color: var(--muted);
+				font-size: 0.95rem;
+			}
+			.cta {
+				display: inline-flex;
+				align-items: center;
+				min-height: 48px;
+				padding: 0 1.5rem;
+				border-radius: 999px;
+				background: var(--primary);
+				color: var(--primary-ink);
+				font-weight: 600;
+				text-decoration: none;
+				transition:
+					background 0.2s ease,
+					transform 0.2s ease;
+			}
+			.cta:hover {
+				background: var(--accent-ink);
+				color: #ffffff;
+				transform: translateY(-1px);
+			}
+			.scene {
+				display: block;
+				width: 100%;
+				height: clamp(160px, 26vw, 340px);
+				margin-top: clamp(-2rem, -2vw, -0.5rem);
+			}
+			.latest-head {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.5rem 1rem;
+				margin-bottom: 1.5rem;
+			}
+			.latest-head h2 {
+				margin: 0;
+			}
+			.latest-head a {
+				font-weight: 600;
+				text-decoration: none;
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+				gap: 1.25rem;
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<section class="hero">
+			<div class="hero-text">
+				<h1>{SITE_TITLE}</h1>
+				<p class="lead">Pase, siéntese cómodo y disfrute.</p>
+				<p class="byline">Opiniones y 1000 amores, por <a href="/about">Jose Sal y Rosas</a></p>
+				<a class="cta" href="/blog">Leer el blog</a>
+			</div>
+			<svg class="scene" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+				<defs>
+					<radialGradient id="glow" cx="50%" cy="100%" r="60%">
+						<stop offset="0%" style="stop-color:var(--glow);stop-opacity:0.55"></stop>
+						<stop offset="100%" style="stop-color:var(--glow);stop-opacity:0"></stop>
+					</radialGradient>
+				</defs>
+				<ellipse cx="720" cy="210" rx="520" ry="200" fill="url(#glow)"></ellipse>
+				<circle cx="720" cy="205" r="92" fill="var(--sun)"></circle>
+				<path
+					fill="var(--sea-far)"
+					d="M0 196 C 160 182 300 206 460 196 S 760 180 920 194 S 1240 208 1440 190 V340 H0 Z"
+				></path>
+				<g fill="var(--shine)" opacity="0.8">
+					<rect x="640" y="214" width="160" height="4" rx="2"></rect>
+					<rect x="664" y="232" width="112" height="4" rx="2"></rect>
+					<rect x="688" y="250" width="64" height="3" rx="1.5"></rect>
+				</g>
+				<path
+					fill="var(--sea-mid)"
+					d="M0 252 C 180 232 340 268 540 250 S 880 228 1060 250 S 1320 266 1440 244 V340 H0 Z"
+				></path>
+				<path
+					fill="var(--sea-near)"
+					d="M0 296 C 220 276 420 312 640 294 S 1000 272 1200 294 S 1380 304 1440 290 V340 H0 Z"
+				></path>
+			</svg>
+		</section>
+		<main>
+			<div class="latest-head">
+				<h2>Últimos pensamientos</h2>
+				<a href="/blog">Ver todos →</a>
+			</div>
+			<ul class="grid">
+				{
+					latest.map((post) => (
+						<li>
+							<PostCard post={post} />
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<Footer />
+	</body>
 </html>

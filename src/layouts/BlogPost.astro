@@ -8,54 +8,57 @@ import FormattedDate from '../components/FormattedDate.astro';
 type Props = CollectionEntry<'blog'>['data'];
 
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const isPost = Astro.url.pathname.startsWith('/blog/');
 ---
 
-<html lang="en">
+<html lang="es">
     <head>
-        <BaseHead title={title} description={description} />
+        <BaseHead title={title} description={description} image={heroImage} />
         <style>
-            main {
-                width: calc(100% - 2em);
-                max-width: 100%;
-                margin: 0;
-            }
-            .hero-image {
-                width: 100%;
+            article {
+                max-width: var(--reading);
+                margin: 0 auto;
             }
             .hero-image img {
                 display: block;
-                margin: 0 auto;
-                border-radius: 12px;
-                box-shadow: var(--box-shadow);
-            }
-            .prose {
-                width: 720px;
-                max-width: calc(100% - 2em);
-                margin: auto;
-                padding: 1em;
-                color: rgb(var(--gray-dark));
+                width: 100%;
+                margin: 0 auto 2.5rem;
+                border-radius: 16px;
+                box-shadow: var(--shadow);
             }
             .title {
-                margin-bottom: 1em;
-                padding: 1em 0;
+                margin-bottom: 2.5rem;
                 text-align: center;
-                line-height: 1;
-            }
-            .title h1 {
-                margin: 0 0 0.5em 0;
             }
             .date {
-                margin-bottom: 0.5em;
-                color: rgb(var(--gray));
-            }
-            .description {
-                margin: 0 0 1em 0;
-                color: rgb(var(--gray));
-                font-style: italic;
-                line-height: 1.4;
+                margin-bottom: 1rem;
+                color: var(--muted);
+                font-size: 0.9rem;
             }
             .last-updated-on {
                 font-style: italic;
+            }
+            .title h1 {
+                margin: 0 0 0.75rem;
+                color: var(--primary);
+            }
+            .description {
+                margin: 0;
+                font-family: var(--font-prose);
+                font-size: 1.2rem;
+                font-style: italic;
+                color: var(--muted);
+                line-height: 1.5;
+            }
+            .back {
+                margin-top: 3rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid var(--line);
+                font-family: var(--font-ui);
+            }
+            .back a {
+                font-weight: 600;
+                text-decoration: none;
             }
         </style>
         <slot name="head" />
@@ -66,27 +69,30 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
         <Header />
         <main>
             <article>
-                <div class="hero-image">
-                    {heroImage && <img width={1020} height={510} src={heroImage} alt="" />}
+                {heroImage && (
+                    <div class="hero-image">
+                        <img width={1020} height={510} src={heroImage} alt="" />
+                    </div>
+                )}
+                <div class="title">
+                    <div class="date">
+                        <FormattedDate date={pubDate} />
+                        {
+                            updatedDate && (
+                                <div class="last-updated-on">
+                                    Actualizado el <FormattedDate date={updatedDate} />
+                                </div>
+                            )
+                        }
+                    </div>
+                    <h1>{title}</h1>
+                    {description && <p class="description">{description}</p>}
+                    <div class="ornament" aria-hidden="true"><span></span><span></span><span></span></div>
                 </div>
                 <div class="prose">
-                    <div class="title">
-                        <div class="date">
-                            <FormattedDate date={pubDate} />
-                            {
-                                updatedDate && (
-                                    <div class="last-updated-on">
-                                        Last updated on <FormattedDate date={updatedDate} />
-                                    </div>
-                                )
-                            }
-                        </div>
-                        <h1>{title}</h1>
-                        {description && <p class="description">{description}</p>}
-                        <hr />
-                    </div>
                     <slot />
                 </div>
+                {isPost && <p class="back"><a href="/blog">← Todos los pensamientos</a></p>}
             </article>
         </main>
         <Footer />
